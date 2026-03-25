@@ -1,0 +1,208 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KDP Computer Department Attendance System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="samples/KDP_Logo.png" alt="KDP Logo" class="brand-logo" />
+      </div>
+      <div>
+        <h1>KDP Computer Department Attendance System</h1>
+        <p>K. D. Polytechnic Computer Department Portal</p>
+      </div>
+    </div>
+    <div class="session-area" id="sessionArea"></div>
+  </header>
+
+  <main class="container">
+    <section id="loginView" class="panel login-panel active">
+      <h2>Sign In</h2>
+      <p>Use your account credentials to access the live system.</p>
+      <form id="loginForm" class="form-grid">
+        <label>
+          Email
+          <input id="loginEmail" type="email" placeholder="Enter email" required />
+        </label>
+        <label>
+          Password
+          <input id="loginPassword" type="password" placeholder="Enter password" required />
+        </label>
+        <button type="submit">Enter Dashboard</button>
+      </form>
+      <div class="hint">
+        Demo accounts: `hod@college.edu / Hod@123` and `faculty@college.edu / Faculty@123`
+      </div>
+    </section>
+
+    <section id="appView" class="app-shell hidden">
+      <aside class="sidebar">
+        <button class="nav-btn" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn hod-only" data-view="import">Import Data</button>
+        <button class="nav-btn hod-only" data-view="faculty">Manage Faculty</button>
+        <button class="nav-btn" data-view="timetable">Timetable</button>
+        <button class="nav-btn" data-view="mark">Mark Attendance</button>
+        <button class="nav-btn" data-view="records">Attendance Records</button>
+        <button class="nav-btn hod-only" data-view="lock">Lock Controls</button>
+        <button class="nav-btn" data-view="reports">Reports</button>
+        <button class="nav-btn" data-view="developers">Developers</button>
+      </aside>
+
+      <section class="content">
+        <article id="dashboard" class="content-card view active"></article>
+
+        <article id="import" class="content-card view">
+          <h2>CSV Import Center</h2>
+          <div class="two-col">
+            <div class="card-lite">
+              <h3>Import Students</h3>
+              <p>Supports both app format and college format like Enrollment No, NAME, SEM, CLASS, BATCH, TERM.</p>
+              <input id="studentCsv" type="file" accept=".csv" />
+              <button id="importStudentsBtn">Import Students</button>
+            </div>
+            <div class="card-lite">
+              <h3>Import Timetable</h3>
+              <p>Supports both app format and college lab format like day, Time, Subject, Sem, Batch, Faculty, term, class.</p>
+              <input id="timetableCsv" type="file" accept=".csv" />
+              <button id="importTimetableBtn">Import Timetable</button>
+            </div>
+          </div>
+          <div id="importLog" class="status-box"></div>
+        </article>
+
+        <article id="faculty" class="content-card view">
+          <h2>Manage Faculty</h2>
+          <div class="two-col">
+            <div class="card-lite">
+              <h3>Add Faculty</h3>
+              <form id="facultyForm" class="form-grid">
+                <label>
+                  Faculty Name / Initials
+                  <input id="facultyName" type="text" placeholder="e.g. RKP" required />
+                </label>
+                <label>
+                  Email
+                  <input id="facultyEmail" type="email" placeholder="e.g. rkp@college.edu" required />
+                </label>
+                <label>
+                  Password
+                  <input id="facultyPassword" type="text" placeholder="Create password" required />
+                </label>
+                <button type="submit">Add Faculty</button>
+              </form>
+            </div>
+            <div class="card-lite">
+              <h3>Test Faculty Login</h3>
+              <div id="facultyHint" class="status-box">
+                Default test account will be shown here after data loads.
+              </div>
+            </div>
+          </div>
+          <div id="facultyTableWrap"></div>
+        </article>
+
+        <article id="timetable" class="content-card view">
+          <h2>Weekly Timetable</h2>
+          <div id="timetableGrid"></div>
+        </article>
+
+        <article id="mark" class="content-card view">
+          <h2>Mark Attendance</h2>
+          <div class="controls-row">
+            <label>Date
+              <input id="markDate" type="date" />
+            </label>
+            <label>Assigned Slot
+              <select id="markSlot"></select>
+            </label>
+            <button id="openSessionBtn">Open Class</button>
+          </div>
+          <div id="sessionMeta" class="status-box"></div>
+          <div id="attendanceControls" class="controls-row hidden">
+            <input id="studentSearch" type="search" placeholder="Search by name or enrollment" />
+            <button id="sortByName">Sort Name</button>
+            <button id="sortByEnroll">Sort Enrollment</button>
+            <button id="allPresent">Mark All Present</button>
+            <button id="allAbsent">Mark All Absent</button>
+            <button id="saveAttendance">Save Attendance</button>
+          </div>
+          <div id="attendanceTableWrap"></div>
+        </article>
+
+        <article id="records" class="content-card view">
+          <h2>Attendance Records</h2>
+          <div class="controls-row wrap">
+            <input id="recordSearch" type="search" placeholder="Search student/faculty/class/subject" />
+            <label>From
+              <input id="recordFrom" type="date" />
+            </label>
+            <label>To
+              <input id="recordTo" type="date" />
+            </label>
+            <button id="applyRecordFilter">Apply Filter</button>
+          </div>
+          <div id="recordTableWrap"></div>
+        </article>
+
+        <article id="lock" class="content-card view">
+          <h2>Attendance Lock Controls</h2>
+          <div class="controls-row">
+            <label>Lock Until Date
+              <input id="lockDate" type="date" />
+            </label>
+            <button id="applyLockBtn">Apply Lock</button>
+          </div>
+          <div id="lockStatus" class="status-box"></div>
+        </article>
+
+        <article id="reports" class="content-card view">
+          <h2>Report Generator</h2>
+          <div class="controls-row wrap">
+            <label>Class
+              <select id="reportClass"></select>
+            </label>
+            <label>Batch
+              <select id="reportBatch"></select>
+            </label>
+            <label>Subject
+              <select id="reportSubject"></select>
+            </label>
+            <label>From
+              <input id="reportFrom" type="date" />
+            </label>
+            <label>To
+              <input id="reportTo" type="date" />
+            </label>
+            <button id="generateReportBtn">Generate</button>
+            <button id="downloadReportBtn" disabled>Download CSV</button>
+          </div>
+          <div id="reportWrap"></div>
+        </article>
+
+        <article id="developers" class="content-card view">
+          <h2>Developers</h2>
+          <p class="hint">Project team details for the KDP computer department attendance system.</p>
+          <div id="developersWrap" class="developer-grid"></div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <template id="toastTpl">
+    <div class="toast"></div>
+  </template>
+
+  <div id="toastStack"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

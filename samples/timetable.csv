@@ -1,0 +1,4 @@
+﻿faculty_name,class_name,subject,day,period,start_time,end_time
+Prof. Faculty,BCA-SEM4-A,DBMS,Monday,1,09:00,09:50
+Prof. Faculty,BCA-SEM4-A,OS,Tuesday,2,10:00,10:50
+Prof. Faculty,BCA-SEM4-A,Java,Wednesday,3,11:00,11:50
